@@ -24,9 +24,11 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # circlize / NMF 版本与组织内 scRNA-communication 等镜像对齐思路一致；其余走 CRAN 当前兼容版本。
+# matrixTests：EcoTyper scRNA pipeline（state_discovery_scRNA_filter_genes / doDE）依赖，缺则 Step 1 失败、无法生成 Ecotypes。
 RUN R -e "install.packages(c( \
       'config', 'argparse', 'HiClimR', 'doParallel', \
-      'plyr', 'colorspace', 'cowplot', 'cluster', 'yaml' \
+      'plyr', 'colorspace', 'cowplot', 'cluster', 'yaml', \
+      'matrixTests' \
     ), repos = 'https://cloud.r-project.org')"
 
 RUN R -e "remotes::install_version('circlize', '0.4.17', repos = 'https://cloud.r-project.org', upgrade = 'never')"
@@ -41,6 +43,7 @@ RUN R -e " \
     library(NMF); library(plyr); library(reshape2); library(cowplot); \
     library(colorspace); library(cluster); library(viridis); \
     library(ComplexHeatmap); library(Biobase); library(circlize); library(yaml); \
+    library(matrixTests); \
     library(RColorBrewer); library(ggplot2); library(parallel); \
   }); \
   cat('ecoty-core OK\n') \
