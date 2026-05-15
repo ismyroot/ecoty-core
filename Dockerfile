@@ -4,7 +4,7 @@
 # 运行时仍须挂载或 COPY EcoTyper 源码树至 ECOTYPER_ECOTYPER_DIR（含 pipeline、Carcinoma/Lymphoma 等）。
 #
 # 构建示例：
-#   docker build -t quay.io/1733295510/ecoty-core:V1.0.0 .
+#   docker build -t quay.io/1733295510/ecoty-core:V1.1
 
 FROM quay.io/1733295510/scrna-base:V1.0.1
 
